@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATE Fabrication Planner — Abiotic Factor Crafting Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand">
+    <div class="gate-logo">GATE</div>
+    <div class="brand-text">
+      <h1>Fabrication Planner</h1>
+      <div class="sub">CASCADE RESEARCH FACILITY // CRAFTING REQUISITION TERMINAL v2.4</div>
+    </div>
+  </div>
+  <div class="status">
+    <span class="led"></span> SYSTEM ONLINE · <span id="stat-count">—</span> SCHEMATICS LOADED
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel search-panel">
+    <div class="panel-title">▸ REQUISITION</div>
+    <div class="search-row">
+      <div class="search-wrap">
+        <input id="search" type="text" placeholder="Search schematic… (e.g. Hardlight Shield)" autocomplete="off" spellcheck="false">
+        <ul id="suggest" class="suggest hidden"></ul>
+      </div>
+      <label class="qty-wrap">QTY <input id="qty" type="number" min="1" value="1"></label>
+      <button id="add" class="btn">Add</button>
+    </div>
+    <div class="hint">Type an item name and add it. The full multi-level bill of materials is resolved down to non-craftable resources. Every item links to its wiki page for sourcing. Add multiple items to plan a batch.</div>
+    <div id="queue" class="queue"></div>
+  </section>
+
+  <section class="panel tree-panel">
+    <div class="panel-title-row">
+      <div class="panel-title">▸ FABRICATION TREE</div>
+      <div class="tools">
+        <button id="expand-all" class="btn small">Expand all</button>
+        <button id="collapse-all" class="btn small">Collapse all</button>
+      </div>
+    </div>
+    <div id="tree" class="tree"><div class="empty">NO SCHEMATIC SELECTED<br><span>Awaiting requisition input…</span></div></div>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <div class="panel-title">▸ RAW MATERIALS</div>
+      <div class="hint small">Total non-craftable resources required. Click a name to open its wiki page for sourcing.</div>
+      <div id="raw" class="list"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-title">▸ CRAFTING STEPS</div>
+      <div class="hint small">Intermediate items to fabricate, grouped by station. Build bottom-up.</div>
+      <div id="steps" class="list"></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  Data sourced from <a href="https://abioticfactor.wiki.gg/" target="_blank" rel="noopener">abioticfactor.wiki.gg</a> (CC BY-SA). Abiotic Factor © Deep Field Games. Unofficial fan tool.
+  · Items with a selector have alternate recipes. · Tick "have" on any node to treat it as owned and stop expanding it.
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
