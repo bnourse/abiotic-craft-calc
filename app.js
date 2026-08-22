@@ -14,8 +14,10 @@
   // ---------- helpers ----------
   const wikiUrl = (name) => WIKI + encodeURIComponent((ITEMS[name]?.page || name).replace(/ /g, '_'));
   const iconUrl = (name) => {
-    const img = ITEMS[name]?.image;
-    return img ? WIKI + 'Special:FilePath/' + encodeURIComponent(img.replace(/ /g, '_')) : null;
+    const it = ITEMS[name];
+    if (!it) return null;
+    if (it.icon) return it.icon;  // bundled in icons/ by build_data.py
+    return it.image ? WIKI + 'Special:FilePath/' + encodeURIComponent(it.image.replace(/ /g, '_')) : null;
   };
   const isCraftable = (name) => !!RECIPES[name];
   const recipeFor = (name) => {

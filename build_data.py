@@ -1,7 +1,7 @@
 """Fetch crafting data from abioticfactor.wiki.gg Cargo tables and emit data.js.
 Usage: python build_data.py
 """
-import json, urllib.request, urllib.parse, re, html
+import json, urllib.request, urllib.parse, re, html, os, time
 
 API = "https://abioticfactor.wiki.gg/api.php"
 UA = "Mozilla/5.0 (abiotic-craft-calc)"
@@ -51,6 +51,44 @@ for r in recipes:
     out_recipes.setdefault(name, []).append({
         "amount": int(r["resultAmount"] or 1), "station": clean(r["requiredStation"]) or "Unknown",
         "duration": float(r["craftDuration"]) if r["craftDuration"] else None, "ingredients": ings})
+
+# Download icons for every item that appears in a recipe into icons/ (skips existing files).
+# Direct file URLs are resolved via the API (imageinfo) in batches; Special:FilePath rate-limits hard.
+used = set(out_recipes) | {i for rs in out_recipes.values() for r in rs for i, _ in r["ingredients"]}
+os.makedirs("icons", exist_ok=True)
+def local_name(img):
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", img)
+need = {}  # file title -> item name
+for name in sorted(used):
+    img = item_map[name]["image"]
+    if not img: continue
+    dest = os.path.join("icons", local_name(img))
+    if os.path.exists(dest): item_map[name]["icon"] = dest.replace(os.sep, "/")
+    else: need.setdefault("File:" + img, []).append(name)
+urls = {}
+titles = list(need)
+for i in range(0, len(titles), 50):
+    q = urllib.parse.urlencode({"action": "query", "titles": "|".join(titles[i:i+50]),
+                                "prop": "imageinfo", "iiprop": "url", "format": "json"})
+    req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": UA})
+    d = json.load(urllib.request.urlopen(req))
+    norm = {n["to"]: n["from"] for n in d["query"].get("normalized", [])}
+    for p in d["query"]["pages"].values():
+        if "imageinfo" in p: urls[norm.get(p["title"], p["title"])] = p["imageinfo"][0]["url"]
+    time.sleep(0.3)
+downloaded = failed = 0
+for title, names in need.items():
+    url = urls.get(title)
+    if not url: failed += 1; print("  no file:", title); continue
+    dest = os.path.join("icons", local_name(title[5:]))
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req) as resp, open(dest, "wb") as f: f.write(resp.read())
+        for n in names: item_map[n]["icon"] = dest.replace(os.sep, "/")
+        downloaded += 1; time.sleep(0.2)
+    except Exception as e:
+        failed += 1; print("  icon failed:", title, e)
+print(f"icons: {downloaded} downloaded, {failed} failed, {len(used)} items in recipes")
 
 data = {"items": item_map, "recipes": out_recipes}
 with open("data.js", "w", encoding="utf-8") as f:
