@@ -7,6 +7,8 @@ Single-page, dependency-free crafting calculator for Abiotic Factor.
 - Alternate recipe selector for items with more than one recipe
 - "have" checkbox to mark an intermediate as owned and stop expanding it
 - Batch planning (multiple items / quantities), shareable URL state (`?q=Item*qty|Item*qty`)
+- Ingredient lookup: pick any ingredient to list every recipe that uses it (and add results to the plan)
+- Spoiler shield: hides schematics beyond a chosen progression stage. The wiki has no item->area data, so gating uses in-game gear tiers (1-7), which track sector progression (Office, Manufacturing West, Labs, Security, Hydroplant, Reactors, endgame); untiered items inherit the earliest tier reachable through their recipe chain, and otherwise stay visible (most food/furniture/paint)
 - Every item links to its page on https://abioticfactor.wiki.gg/ for sourcing; item icons are bundled in `icons/`
 
 ## Run

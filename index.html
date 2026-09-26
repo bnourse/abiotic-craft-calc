@@ -34,8 +34,22 @@
       <label class="qty-wrap">QTY <input id="qty" type="number" min="1" value="1"></label>
       <button id="add" class="btn">Add</button>
     </div>
-    <div class="hint">Type an item name and add it. The full multi-level bill of materials is resolved down to non-craftable resources. Every item links to its wiki page for sourcing. Add multiple items to plan a batch.</div>
+    <div class="spoiler-row">
+      <label for="spoiler">SPOILER SHIELD</label>
+      <select id="spoiler"></select>
+    </div>
+    <div class="hint">Type an item name and add it. The full multi-level bill of materials is resolved down to non-craftable resources. Every item links to its wiki page for sourcing. Add multiple items to plan a batch. The spoiler shield hides schematics beyond your progression (per-tier, as the wiki has no per-area data — see footer).</div>
     <div id="queue" class="queue"></div>
+  </section>
+
+  <section class="panel lookup-panel">
+    <div class="panel-title">▸ INGREDIENT LOOKUP</div>
+    <div class="search-wrap">
+      <input id="ing-search" type="text" placeholder="Search ingredient… (e.g. Power Cell)" autocomplete="off" spellcheck="false">
+      <ul id="ing-suggest" class="suggest hidden"></ul>
+    </div>
+    <div class="hint small" style="margin-top:8px">Pick an ingredient to list every recipe that uses it. The ⌕ button on a raw material jumps here.</div>
+    <div id="uses" class="list"></div>
   </section>
 
   <section class="panel tree-panel">
@@ -66,6 +80,7 @@
 <footer class="foot">
   Data sourced from <a href="https://abioticfactor.wiki.gg/" target="_blank" rel="noopener">abioticfactor.wiki.gg</a> (CC BY-SA). Abiotic Factor © Deep Field Games. Unofficial fan tool.
   · Items with a selector have alternate recipes. · Tick "have" on any node to treat it as owned and stop expanding it.
+  · Spoiler shield: the wiki has no item→area data, so gating uses in-game gear tiers (1–7), which follow sector progression; untiered items (most food, furniture, paint) inherit the earliest tier reachable through their recipe chain and are otherwise always shown.
 </footer>
 
 <script src="data.js"></script>
